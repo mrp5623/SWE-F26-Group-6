@@ -25,18 +25,35 @@ Without any configuration the frontend runs as the public demo above. Real accou
 
 ## Sign-in with Clerk and onboarding
 
+**Prerequisites:**
+<ul>
+   Docker,
+   Node.js 22.12,
+   Git
+</ul>
+
 The server already verifies Clerk session tokens (`@clerk/express`). The frontend uses Clerk's browser SDK loaded from Clerk's CDN.
 
-1. Start the database server and API from `server/` via Docker:
+1. Create the environment files from repository root:
+
+   ```sh
+   cp server/.env.example server/.env
+   cp client/.env.example client/.env
+   ```
+
+2. Within server/.env and client/.env, Insert the Clerk Publishable, Secret and USDA API keys
+
+3. Preload food data and start the database server and API from `server/` via Docker:
 
    ```sh
    cd server
-   docker compose up -d   # PostgreSQL; schema.sql is applied on first start
+   docker compose up -d   # PostgreSQL schema.sql is applied on first start
    npm install
-   npm run dev            # http://localhost:3000
+   node --env-file=.env scripts/seedFoods.js   # Seeds starter foods from the USDA API into PostgreSQL database
+   npm run dev
    ```
 
-3. Open a new terminal for the frontend then start it from the repository root:
+4. Open a new terminal for the frontend then start it from the repository root:
 
    ```sh
    npm ci
